@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>แบบฟอร์มของที่ระลึก 30 ปี CS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Prompt', sans-serif;
+      background: linear-gradient(120deg, #a9d5c1, #d6ebe4);
+      padding: 40px;
+      color: #155d51;
+    }
+
+    .container {
+      max-width: 800px;
+      background: #fff;
+      border-radius: 20px;
+      padding: 30px;
+      margin: auto;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      text-align: center;
+      color: #117864;
+      margin-bottom: 30px;
+    }
+
+    form label {
+      display: block;
+      margin-top: 20px;
+      font-weight: 600;
+      color: #117864;
+    }
+
+    form input,
+    form select,
+    form textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border: 1.8px solid #a9d5c1;
+      border-radius: 10px;
+      background: #f7fcfa;
+      transition: border-color .3s;
+    }
+
+    form input:focus,
+    form select:focus,
+    form textarea:focus {
+      border-color: #117864;
+      background: #e3f0ea;
+      outline: none;
+    }
+
+    button {
+      margin-top: 30px;
+      width: 100%;
+      padding: 14px;
+      background: #117864;
+      color: #fff;
+      font-size: 20px;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 0 5px 12px rgba(17, 120, 100, 0.4);
+    }
+
+    button:hover {
+      background: #0b5345;
+    }
+
+    .item-row {
+      margin-top: 20px;
+    }
+
+    .item-select {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .item-select select.item-select-product {
+      flex: 3;
+    }
+
+    .item-select select.item-select-size {
+      width: 80px;
+      border-radius: 10px;
+      border: 1.8px solid #a9d5c1;
+      padding: 10px;
+    }
+
+    .item-select input[type=number] {
+      flex: 1;
+      border-radius: 10px;
+      border: 1.8px solid #a9d5c1;
+      padding: 10px;
+    }
+
+    .stock-info {
+      font-size: 14px;
+      color: #117864;
+      margin-top: 4px;
+      font-style: italic;
+      text-align: right;
+    }
+
+    #thankYouMessage {
+      display: none;
+      margin-top: 20px;
+      color: #117864;
+      font-weight: 700;
+      font-size: 20px;
+      text-align: center;
+    }
+
+    #orderSummary {
+      display: none;
+      margin-top: 20px;
+      color: #155d51;
+      font-size: 16px;
+      background: #e3f0eb;
+      padding: 15px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <img src="https://upload.wikimedia.org/wikipedia/th/thumb/b/b7/MJU_LOGO.svg/1200px-MJU_LOGO.svg.png" alt="โลโก้"
+      style="max-width:140px; display:block; margin:0 auto 15px;" />
+    <h1>แบบฟอร์มของที่ระลึก 30 ปี CS</h1>
+
+    <form id="orderForm">
+      <label>ชื่อ-นามสกุล:</label><input name="fullname" required />
+      <label>ที่อยู่:</label><textarea name="address" rows="3" required></textarea>
+      <label>เบอร์โทร:</label><input type="tel" name="phone" required />
+      <label>เลือกรายการสินค้าและจำนวน:</label>
+
+      <!-- สินค้า 3 รายการ -->
+      <div class="item-row">
+        <div class="item-select">
+          <select name="item1" class="item-select-product" required>
+            <option value="">-- เลือกสินค้า --</option>
+            <option value="เสื้อ">เสื้อ (320 บาท)</option>
+            <option value="กระเป๋า">กระเป๋า (50 บาท)</option>
+            <option value="แก้ว">แก้ว (295 บาท)</option>
+            <option value="หมวก">หมวก (230 บาท)</option>
+            <option value="สมุด">สมุด (29 บาท)</option>
+          </select>
+          <select name="size1" class="item-select-size" style="display:none;">
+            <option value="">ไซส์</option>
+            <option value="S">S</option>
+            <option value="M">M</option>
+            <option value="L">L</option>
+            <option value="XL">XL</option>
+          </select>
+          <input type="number" name="qty1" min="1" placeholder="จำนวน" required />
+        </div>
+        <div id="stock1" class="stock-info">จำนวนคงเหลือ: 100 ชิ้น</div>
+      </div>
+
+      <!-- รายการ 2 -->
+      <div class="item-row">
+        <div class="item-select">
+          <select name="item2" class="item-select-product">
+            <option value="">-- เลือกสินค้าเพิ่มเติม --</option>
+            <option value="เสื้อ">เสื้อ (320 บาท)</option>
+            <option value="กระเป๋า">กระเป๋า (50 บาท)</option>
+            <option value="แก้ว">แก้ว (295 บาท)</option>
+            <option value="หมวก">หมวก (230 บาท)</option>
+            <option value="สมุด">สมุด (29 บาท)</option>
+          </select>
+          <select name="size2" class="item-select-size" style="display:none;">
+            <option value="">ไซส์</option>
+            <option value="S">S</option>
+            <option value="M">M</option>
+            <option value="L">L</option>
+            <option value="XL">XL</option>
+          </select>
+          <input type="number" name="qty2" min="1" placeholder="จำนวน" />
+        </div>
+        <div id="stock2" class="stock-info">จำนวนคงเหลือ: 100 ชิ้น</div>
+      </div>
+
+      <!-- รายการ 3 -->
+      <div class="item-row">
+        <div class="item-select">
+          <select name="item3" class="item-select-product">
+            <option value="">-- เพิ่มสินค้าอีก --</option>
+            <option value="เสื้อ">เสื้อ (320 บาท)</option>
+            <option value="กระเป๋า">กระเป๋า (50 บาท)</option>
+            <option value="แก้ว">แก้ว (295 บาท)</option>
+            <option value="หมวก">หมวก (230 บาท)</option>
+            <option value="สมุด">สมุด (29 บาท)</option>
+          </select>
+          <select name="size3" class="item-select-size" style="display:none;">
+            <option value="">ไซส์</option>
+            <option value="S">S</option>
+            <option value="M">M</option>
+            <option value="L">L</option>
+            <option value="XL">XL</option>
+          </select>
+          <input type="number" name="qty3" min="1" placeholder="จำนวน" />
+        </div>
+        <div id="stock3" class="stock-info">จำนวนคงเหลือ: 100 ชิ้น</div>
+      </div>
+
+      <p class="note">*หากต้องการเพิ่มมากกว่า 3 รายการ ให้ระบุในหมายเหตุ</p>
+
+      <label>แนบรูปสลิปการโอนเงิน:</label><input type="file" name="payment-slip" accept="image/*" required />
+      <label>วันที่ซื้อ:</label><input type="date" name="purchase-date" required />
+      <label>วิธีรับสินค้า:</label>
+      <select name="receive-method" required>
+        <option value="">-- เลือก --</option>
+        <option>รับเอง</option>
+        <option>จัดส่ง</option>
+      </select>
+      <label>ช่องทางการชำระเงิน:</label>
+      <select name="payment-method" required>
+        <option value="">-- เลือก --</option>
+        <option>โอน</option>
+        <option>พร้อมเพย์</option>
+        <option>เงินสด</option>
+      </select>
+      <label>หมายเหตุเพิ่มเติม (ถ้ามี):</label><textarea name="note" rows="3"></textarea>
+
+      <div id="totalPrice" style="margin-top:20px;font-weight:700;color:#117864;font-size:18px;text-align:right;"></div>
+      <button type="submit">ส่งคำสั่งซื้อ</button>
+    </form>
+
+    <div id="orderSummary"></div>
+    <div id="thankYouMessage">สั่งซื้อสินค้าสำเร็จ<br>ขอบคุณครับ!</div>
+  </div>
+
+  <script>
+    const form = document.getElementById('orderForm');
+    const productSelects = document.querySelectorAll('.item-select-product');
+    const priceList = { เสื้อ: 320, กระเป๋า: 50, แก้ว: 295, หมวก: 230, สมุด: 29 };
+    const totalPriceDisplay = document.getElementById('totalPrice');
+    const thankYouMessage = document.getElementById('thankYouMessage');
+
+    productSelects.forEach((sel, idx) => {
+      sel.addEventListener('change', e => {
+        const itemRow = e.target.closest('.item-row');
+        const sizeSel = itemRow.querySelector('.item-select-size');
+        if (e.target.value === 'เสื้อ') {
+          sizeSel.style.display = 'inline-block';
+          sizeSel.setAttribute('required', 'required');
+        } else {
+          sizeSel.style.display = 'none';
+          sizeSel.removeAttribute('required');
+          sizeSel.value = '';
+        }
+        updateTotal();
+      });
+    });
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const data = new FormData(form);
+      let items = [], selected = [];
+      for (let i = 1; i <= 3; i++) {
+        const name = data.get(`item${i}`);
+        const size = data.get(`size${i}`);
+        const qty = parseInt(data.get(`qty${i}`)) || 0;
+        if (name && qty > 0) {
+          let desc = name + (name === 'เสื้อ' && size ? ` (ไซส์ ${size})` : ``) + ` x${qty}`;
+          items.push(desc);
+          selected.push({ name: name + (name === 'เสื้อ' ? ` ${size}` : ``), quantity: qty, category: name === 'เสื้อ' ? 'shirts' : name === 'กระเป๋า' ? 'bags' : name === 'แก้ว' ? 'cups' : name === 'หมวก' ? 'hats' : 'notebooks' });
+        }
+      }
+      if (items.length === 0) return alert('กรุณาเลือกสินค้าอย่างน้อย 1 รายการ');
+      let total = items.reduce((sum, i) => {
+        const nm = i.split(' x')[0].split(' (')[0];
+        const qty = parseInt(i.split(' x')[1]);
+        return sum + (priceList[nm] || 0) * qty;
+      }, 0);
+      totalPriceDisplay.textContent = `ยอดรวม: ${total.toLocaleString()} บาท`;
+
+      // เก็บลง localStorage
+      let orders = JSON.parse(localStorage.getItem('orders') || '[]');
+      orders.push({
+        fullname: data.get('fullname'),
+        address: data.get('address'),
+        phone: data.get('phone'),
+        items: selected,
+        paymentMethod: data.get('payment-method'),
+        receiveMethod: data.get('receive-method'),
+        note: data.get('note'),
+        purchaseDate: data.get('purchase-date'),
+        timestamp: new Date().toISOString()
+      });
+      localStorage.setItem('orders', JSON.stringify(orders));
+
+      form.style.display = 'none';
+      document.getElementById('orderSummary').innerHTML = `<h2>สรุปคำสั่งซื้อ</h2><p>${items.join('<br>')}</p><p style="font-weight:bold;">ยอดรวม: ${total.toLocaleString()} บาท</p>`;
+      document.getElementById('orderSummary').style.display = 'block';
+      thankYouMessage.style.display = 'block';
+    });
+
+    function updateTotal() {
+      const data = new FormData(form);
+      let total = 0;
+      for (let i = 1; i <= 3; i++) {
+        const name = data.get(`item${i}`);
+        const qty = parseInt(data.get(`qty${i}`)) || 0;
+        if (name && qty > 0) total += (priceList[name] || 0) * qty;
+      }
+      totalPriceDisplay.textContent = `ยอดรวม: ${total.toLocaleString()} บาท`;
+    }
+  </script>
+</body>
+
+</html>

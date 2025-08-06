@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Admin - จัดการสินค้าและคำสั่งซื้อ</title>
+    <style>
+        /* CSS จากที่คุณให้มา */
+        body {
+            font-family: 'Prompt', Arial, sans-serif;
+            background-color: #d6ebe4;
+            margin: 0;
+            padding: 20px;
+            color: #155d51;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        h1,
+        h2,
+        h3 {
+            color: #117864;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            border-bottom: 3px solid #117864;
+            padding-bottom: 5px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            margin-top: 25px;
+            margin-bottom: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 25px;
+        }
+
+        th,
+        td {
+            border: 1px solid #117864;
+            padding: 8px;
+            text-align: center;
+            font-size: 14px;
+            vertical-align: middle;
+        }
+
+        th {
+            background: #117864;
+            color: white;
+            font-weight: 600;
+        }
+
+        img {
+            max-width: 60px;
+            border-radius: 5px;
+        }
+
+        button {
+            background: #117864;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 5px 10px;
+            margin: 0 2px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0b5345;
+        }
+
+        form {
+            margin-bottom: 30px;
+            background: #e1f0eb;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        form label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #155d51;
+        }
+
+        form input,
+        form select {
+            width: 100%;
+            padding: 6px 8px;
+            margin-bottom: 12px;
+            border: 1px solid #117864;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .form-row>div {
+            flex: 1;
+        }
+
+        select.status-select {
+            width: 100px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Admin - จัดการสินค้าและคำสั่งซื้อ</h1>
+
+        <!-- เสื้อ -->
+        <h2>สินค้าในสต็อก</h2>
+        <h3>เสื้อ - เพิ่มสินค้าใหม่</h3>
+        <form id="addShirtForm">
+            <div class="form-row">
+                <div><label>สี</label><input type="text" id="shirtColor" required /></div>
+                <div><label>ขนาด</label><select id="shirtSize" required>
+                        <option value="">-- เลือกขนาด --</option>
+                        <option>S</option>
+                        <option>M</option>
+                        <option>L</option>
+                        <option>XL</option>
+                        <option>2XL</option>
+                        <option>XXL</option>
+                    </select></div>
+                <div><label>ราคา</label><input type="number" id="shirtPrice" required min="0" /></div>
+                <div><label>สต็อก</label><input type="number" id="shirtStock" required min="0" /></div>
+            </div>
+            <div><label>เลือกรูปภาพ</label><input type="file" id="shirtImage" accept="image/*" required /></div>
+            <button type="submit">เพิ่มเสื้อ</button>
+        </form>
+        <table id="shirtTable">
+            <thead>
+                <tr>
+                    <th>สี</th>
+                    <th>ขนาด</th>
+                    <th>รูป</th>
+                    <th>ราคา</th>
+                    <th>สต็อก</th>
+                    <th>เพิ่ม/ลด</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+
+        <!-- กระเป๋า -->
+        <h3>กระเป๋า - เพิ่มสินค้าใหม่</h3>
+        <form id="addBagForm">
+            <div><label>ชื่อ</label><input type="text" id="bagName" required /></div>
+            <div><label>ราคา</label><input type="number" id="bagPrice" required min="0" /></div>
+            <div><label>สต็อก</label><input type="number" id="bagStock" required min="0" /></div>
+            <div><label>เลือกรูปภาพ</label><input type="file" id="bagImage" accept="image/*" required /></div>
+            <button type="submit">เพิ่มกระเป๋า</button>
+        </form>
+        <table id="bagTable">
+            <thead>
+                <tr>
+                    <th>ชื่อ</th>
+                    <th>รูป</th>
+                    <th>ราคา</th>
+                    <th>สต็อก</th>
+                    <th>เพิ่ม/ลด</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+
+        <!-- แก้ว -->
+        <h3>แก้ว - เพิ่มสินค้าใหม่</h3>
+        <form id="addCupForm">
+            <div><label>ชื่อ</label><input type="text" id="cupName" required /></div>
+            <div><label>ราคา</label><input type="number" id="cupPrice" required min="0" /></div>
+            <div><label>สต็อก</label><input type="number" id="cupStock" required min="0" /></div>
+            <div><label>เลือกรูปภาพ</label><input type="file" id="cupImage" accept="image/*" required /></div>
+            <button type="submit">เพิ่มแก้ว</button>
+        </form>
+        <table id="cupTable">
+            <thead>
+                <tr>
+                    <th>ชื่อ</th>
+                    <th>รูป</th>
+                    <th>ราคา</th>
+                    <th>สต็อก</th>
+                    <th>เพิ่ม/ลด</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+
+        <!-- Misc -->
+        <h3>หมวก, ร่ม, เข็มกลัด, สมุด, ปากกา - เพิ่มสินค้าใหม่</h3>
+        <form id="addMiscForm">
+            <div><label>หมวดหมู่</label><select id="miscCategory" required>
+                    <option value="">-- เลือก --</option>
+                    <option>หมวก</option>
+                    <option>ร่ม</option>
+                    <option>เข็มกลัด</option>
+                    <option>สมุด</option>
+                    <option>ปากกา</option>
+                </select></div>
+            <div><label>ชื่อ</label><input type="text" id="miscName" required /></div>
+            <div><label>ราคา</label><input type="number" id="miscPrice" required min="0" /></div>
+            <div><label>สต็อก</label><input type="number" id="miscStock" required min="0" /></div>
+            <div><label>เลือกรูปภาพ</label><input type="file" id="miscImage" accept="image/*" required /></div>
+            <button type="submit">เพิ่มสินค้า</button>
+        </form>
+        <table id="miscTable">
+            <thead>
+                <tr>
+                    <th>หมวด</th>
+                    <th>ชื่อ</th>
+                    <th>รูป</th>
+                    <th>ราคา</th>
+                    <th>สต็อก</th>
+                    <th>เพิ่ม/ลด</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+
+        <!-- Orders -->
+        <h2>รายการคำสั่งซื้อของลูกค้า</h2>
+        <table id="ordersTable">
+            <thead>
+                <tr>
+                    <th>รหัส</th>
+                    <th>ชื่อ</th>
+                    <th>สินค้า</th>
+                    <th>จำนวน</th>
+                    <th>สถานะ</th>
+                    <th>เปลี่ยนสถานะ</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <script>
+        const shirts = [], bags = [], cups = [], miscItems = [];
+        const orders = [
+            { orderId: 'ORD001', customerName: 'นายสมชาย', product: 'เสื้อสีขาว ขนาด M', quantity: 2, status: 'รอจัดส่ง' },
+            { orderId: 'ORD002', customerName: 'นางสาวสมหญิง', product: 'แก้วลายสวย', quantity: 1, status: 'จัดส่งแล้ว' }
+        ];
+
+        function createImageURL(fileInput) {
+            return fileInput.files?.[0] ? URL.createObjectURL(fileInput.files[0]) : '';
+        }
+
+        // โหลดข้อมูลจาก localStorage ตอนหน้าโหลด
+        function loadFromStorage() {
+            const storedShirts = JSON.parse(localStorage.getItem('shirts') || '[]');
+            const storedBags = JSON.parse(localStorage.getItem('bags') || '[]');
+            const storedCups = JSON.parse(localStorage.getItem('cups') || '[]');
+            const storedMisc = JSON.parse(localStorage.getItem('miscItems') || '[]');
+
+            shirts.push(...storedShirts);
+            bags.push(...storedBags);
+            cups.push(...storedCups);
+            miscItems.push(...storedMisc);
+        }
+
+        // บันทึกข้อมูลลง localStorage ทุกครั้งที่เพิ่ม/แก้ไขสินค้า
+        function saveToStorage() {
+            localStorage.setItem('shirts', JSON.stringify(shirts));
+            localStorage.setItem('bags', JSON.stringify(bags));
+            localStorage.setItem('cups', JSON.stringify(cups));
+            localStorage.setItem('miscItems', JSON.stringify(miscItems));
+        }
+
+        function renderShirts() {
+            const tbody = document.querySelector('#shirtTable tbody');
+            tbody.innerHTML = '';
+            shirts.forEach((s, i) => tbody.innerHTML += `
+                <tr>
+                    <td>${s.color}</td>
+                    <td>${s.size}</td>
+                    <td><img src="${s.image}"></td>
+                    <td>${s.price}</td>
+                    <td>${s.stock}</td>
+                    <td><button onclick="changeStock('shirt', ${i}, 1)">+</button><button onclick="changeStock('shirt', ${i}, -1)">-</button></td>
+                </tr>`);
+        }
+
+        function renderBags() {
+            const tbody = document.querySelector('#bagTable tbody');
+            tbody.innerHTML = '';
+            bags.forEach((b, i) => tbody.innerHTML += `
+                <tr>
+                    <td>${b.name}</td>
+                    <td><img src="${b.image}"></td>
+                    <td>${b.price}</td>
+                    <td>${b.stock}</td>
+                    <td><button onclick="changeStock('bag', ${i}, 1)">+</button><button onclick="changeStock('bag', ${i}, -1)">-</button></td>
+                </tr>`);
+        }
+
+        function renderCups() {
+            const tbody = document.querySelector('#cupTable tbody');
+            tbody.innerHTML = '';
+            cups.forEach((c, i) => tbody.innerHTML += `
+                <tr>
+                    <td>${c.name}</td>
+                    <td><img src="${c.image}"></td>
+                    <td>${c.price}</td>
+                    <td>${c.stock}</td>
+                    <td><button onclick="changeStock('cup', ${i}, 1)">+</button><button onclick="changeStock('cup', ${i}, -1)">-</button></td>
+                </tr>`);
+        }
+
+        function renderMisc() {
+            const tbody = document.querySelector('#miscTable tbody');
+            tbody.innerHTML = '';
+            miscItems.forEach((m, i) => tbody.innerHTML += `
+                <tr>
+                    <td>${m.category}</td>
+                    <td>${m.name}</td>
+                    <td><img src="${m.image}"></td>
+                    <td>${m.price}</td>
+                    <td>${m.stock}</td>
+                    <td><button onclick="changeStock('misc', ${i}, 1)">+</button><button onclick="changeStock('misc', ${i}, -1)">-</button></td>
+                </tr>`);
+        }
+
+        function renderOrders() {
+            const tbody = document.querySelector('#ordersTable tbody');
+            tbody.innerHTML = '';
+            orders.forEach((o, i) => {
+                tbody.innerHTML += `<tr>
+                    <td>${o.orderId}</td>
+                    <td>${o.customerName}</td>
+                    <td>${o.product}</td>
+                    <td>${o.quantity}</td>
+                    <td>${o.status}</td>
+                    <td>
+                        <select class="status-select" onchange="changeOrderStatus(${i}, this.value)">
+                            <option value="รอจัดส่ง" ${o.status === 'รอจัดส่ง' ? 'selected' : ''}>รอจัดส่ง</option>
+                            <option value="จัดส่งแล้ว" ${o.status === 'จัดส่งแล้ว' ? 'selected' : ''}>จัดส่งแล้ว</option>
+                            <option value="ยกเลิก" ${o.status === 'ยกเลิก' ? 'selected' : ''}>ยกเลิก</option>
+                        </select>
+                    </td>
+                </tr>`;
+            });
+        }
+
+        function changeStock(type, i, d) {
+            const map = { shirt: shirts, bag: bags, cup: cups, misc: miscItems };
+            if (!map[type]) return;
+            const item = map[type][i];
+            if (item.stock + d >= 0) {
+                item.stock += d;
+                saveToStorage();
+                ({ shirt: renderShirts, bag: renderBags, cup: renderCups, misc: renderMisc })[type]();
+            }
+        }
+
+        function changeOrderStatus(i, newStatus) {
+            orders[i].status = newStatus;
+            renderOrders();
+        }
+
+        // ฟังก์ชันเพิ่มสินค้า
+        document.getElementById('addShirtForm').onsubmit = e => {
+            e.preventDefault();
+            const color = document.getElementById('shirtColor').value.trim();
+            const size = document.getElementById('shirtSize').value;
+            const price = +document.getElementById('shirtPrice').value;
+            const stock = +document.getElementById('shirtStock').value;
+            const image = createImageURL(document.getElementById('shirtImage'));
+            shirts.push({ color, size, price, stock, image });
+            saveToStorage();
+            renderShirts();
+            e.target.reset();
+        };
+
+        document.getElementById('addBagForm').onsubmit = e => {
+            e.preventDefault();
+            const name = document.getElementById('bagName').value.trim();
+            const price = +document.getElementById('bagPrice').value;
+            const stock = +document.getElementById('bagStock').value;
+            const image = createImageURL(document.getElementById('bagImage'));
+            bags.push({ name, price, stock, image });
+            saveToStorage();
+            renderBags();
+            e.target.reset();
+        };
+
+        document.getElementById('addCupForm').onsubmit = e => {
+            e.preventDefault();
+            const name = document.getElementById('cupName').value.trim();
+            const price = +document.getElementById('cupPrice').value;
+            const stock = +document.getElementById('cupStock').value;
+            const image = createImageURL(document.getElementById('cupImage'));
+            cups.push({ name, price, stock, image });
+            saveToStorage();
+            renderCups();
+            e.target.reset();
+        };
+
+        document.getElementById('addMiscForm').onsubmit = e => {
+            e.preventDefault();
+            const category = document.getElementById('miscCategory').value;
+            const name = document.getElementById('miscName').value.trim();
+            const price = +document.getElementById('miscPrice').value;
+            const stock = +document.getElementById('miscStock').value;
+            const image = createImageURL(document.getElementById('miscImage'));
+            miscItems.push({ category, name, price, stock, image });
+            saveToStorage();
+            renderMisc();
+            e.target.reset();
+        };
+
+        // โหลดข้อมูลตอนเริ่ม และแสดงตาราง
+        loadFromStorage();
+        renderShirts();
+        renderBags();
+        renderCups();
+        renderMisc();
+        renderOrders();
+
+    </script>
+</body>
+
+</html>
